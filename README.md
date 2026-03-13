@@ -1,10 +1,18 @@
-# PopClip Wordbook Anki
+# PopClip Wordbook Anki + Codex Skill
 
-Collect words from PopClip, save them to a local CSV wordbook, and sync them into Anki via AnkiConnect.
+Collect words from PopClip, save them to a local CSV wordbook, sync them into Anki via AnkiConnect, and reuse the same setup through a bundled Codex skill.
+
+## What This Repo Contains
+
+- A macOS project for:
+  - PopClip button: `收词`
+  - local CSV wordbook
+  - Anki sync through AnkiConnect
+  - background retry through `launchd`
+- A Codex skill under [`codex-skill/`](codex-skill/) for installing, updating, repairing, and verifying this workflow on another Mac
 
 ## Features
 
-- PopClip button: `收词`
 - Local CSV wordbook with:
   - `word`
   - `meaning`
@@ -15,6 +23,7 @@ Collect words from PopClip, save them to a local CSV wordbook, and sync them int
 - Case-insensitive dedupe (`code` and `Code` are treated as one word)
 - Auto-sync to Anki when Anki is open
 - Background retry via `launchd` when Anki was closed at capture time
+- Codex skill for redeploying the same workflow elsewhere
 
 ## Requirements
 
@@ -28,7 +37,7 @@ Collect words from PopClip, save them to a local CSV wordbook, and sync them int
   - `swift`
   - `zsh`
 
-## Install
+## Project Install
 
 1. Clone or download this repo.
 2. Run:
@@ -47,10 +56,28 @@ After that:
 - The word is written to `~/Nutstore Files/wordbook/words.csv`
 - If Anki is open, it is also pushed to deck `Wordbook`
 
-## Files
+## Codex Skill
 
-- `scripts/`: core logic
+The bundled skill is in [`codex-skill/`](codex-skill/).
+
+Use it when another Codex instance should:
+
+- install this workflow on a new Mac
+- update an existing install
+- verify AnkiConnect, PopClip, `launchd`, and `words.csv`
+- repair a broken setup
+
+Main files:
+
+- [`codex-skill/SKILL.md`](codex-skill/SKILL.md)
+- [`codex-skill/references/project.md`](codex-skill/references/project.md)
+- [`codex-skill/scripts/install_or_update.sh`](codex-skill/scripts/install_or_update.sh)
+
+## Repo Layout
+
+- `scripts/`: core app logic
 - `templates/`: PopClip and LaunchAgent templates
+- `codex-skill/`: Codex skill for this project
 - `install.sh`: install/update everything
 - `uninstall.sh`: remove installed files
 
